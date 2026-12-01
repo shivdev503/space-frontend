@@ -4,13 +4,14 @@ import { slugifyPgName } from "@/lib/pg-slug";
 import { verticalPath } from "@/lib/vertical-path";
 import { NON_OPERATOR_BRAND_SLUGS } from "@/services/brand-api";
 import { loadBuildings } from "@/services/building-api";
-import { canonicalCoworkingCitySlug } from "@/services/catalog-city-id";
+import { canonicalCoworkingCitySlug, getCatalogCityIdBySlug } from "@/services/catalog-city-id";
 import { AVAILABLE_CITY_VIRTUAL_OFFICE } from "@/services/cities-data";
 import { resolveAppUrl } from "@/services/env-config";
 import { getColivingLocationPageContent, loadColivingLocalityPgs } from "@/services/coliving-location";
 import { getVerticalLocationPageContent } from "@/services/coworking-api";
 import { colivingLocalityInIndex, coworkingLocalityInIndex } from "@/services/locality-index-check";
-import { slugifyMicroLocationName } from "@/services/location-api";
+import { loadMicroLocationsByCitySpaceType, slugifyMicroLocationName } from "@/services/location-api";
+import { NEARBY_MIN_FOR_INDEX, countNearbyInIndex, localityPoint } from "@/services/nearby-listings";
 import { EMPTY_CITY_PAGE_FILTERS, getCityPageData } from "@/services/mock-db";
 import {
   citySlugOf,
@@ -218,6 +219,8 @@ export type LocalityPage = {
   /** Slugs of those listings. */
   slugs: string[];
   entry: SitemapUrlEntry;
+  /** No listings tagged with the area: the page shows the {@link count} listings nearest to it. */
+  nearby?: boolean;
 };
 
 /** The spelling most listings in a group use. */
@@ -279,8 +282,73 @@ export const collectLocalityPages = cachedLoader(async (): Promise<LocalityPage[
     }
   }
 
-  return filterWithLimit(candidates, 6, localityPageHasListings);
+  const withListings = await filterWithLimit(candidates, 6, localityPageHasListings);
+  const nearby = await catalogAreasWithNearbyListings(
+    inventoryByVertical,
+    new Set(candidates.map((c) => `${c.vertical}/${c.city}/${c.locality}`)),
+  );
+  return [...withListings, ...nearby];
 }, undefined, "locality-pages");
+
+/**
+ * Catalog areas with no listings tagged with them (roads and landmarks like "Sohna Road") whose page shows
+ * the nearest listings instead, where enough are near for the page to be indexable (same rule as the page).
+ * Counted from the listing index, so no API calls per area.
+ */
+async function catalogAreasWithNearbyListings(
+  inventoryByVertical: Array<[SpaceVertical, InventorySpace[]]>,
+  known: Set<string>,
+): Promise<LocalityPage[]> {
+  const out: LocalityPage[] = [];
+  for (const [vertical, items] of inventoryByVertical) {
+    if (vertical !== "coworking" && vertical !== "coliving") continue;
+    for (const [city, list] of groupByCity(vertical, items)) {
+      const cityId = getCatalogCityIdBySlug(city);
+      if (!cityId) continue;
+      // Areas that already have listings tagged with them are handled by their own page.
+      const tagged = new Set(list.map((i) => (i.localityName ? slugifyMicroLocationName(i.localityName) : "")));
+      let areas;
+      try {
+        areas = await loadMicroLocationsByCitySpaceType(cityId, vertical);
+      } catch {
+        continue;
+      }
+      const seen = new Set<string>();
+      for (const area of areas) {
+        const locality = slugifyMicroLocationName(area.name);
+        if (!locality || seen.has(locality) || tagged.has(locality) || known.has(`${vertical}/${city}/${locality}`)) continue;
+        seen.add(locality);
+        try {
+          if (vertical === "coworking" && (await coworkingLocalityInIndex(city, locality))) continue;
+          if (vertical === "coliving") {
+            const page = await getColivingLocationPageContent(city, locality);
+            if (!page || (await colivingLocalityInIndex(page))) continue;
+          }
+          const point = await localityPoint(vertical, cityId, locality);
+          if (!point) continue;
+          const cityName = list.find((i) => i.cityName)?.cityName;
+          const count = await countNearbyInIndex(vertical, cityId, point, cityName);
+          if (count < NEARBY_MIN_FOR_INDEX[vertical]) continue;
+          out.push({
+            vertical,
+            city,
+            locality,
+            name: area.name.trim(),
+            count,
+            slugs: [],
+            nearby: true,
+            entry: {
+              loc: toAbsoluteUrl(`/${verticalPath(vertical)}/${encodeURIComponent(city)}/${encodeURIComponent(locality)}`),
+            },
+          });
+        } catch {
+          // One area failing to resolve must not drop the rest.
+        }
+      }
+    }
+  }
+  return out;
+}
 
 export async function collectLocalityPagesSitemapEntries(): Promise<SitemapUrlEntry[]> {
   return sortByLoc((await collectLocalityPages()).map((c) => c.entry));

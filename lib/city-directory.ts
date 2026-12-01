@@ -22,7 +22,7 @@ import type { SpaceVertical } from "@/types";
  */
 export type CityDirectory = {
   /** Area pages in the city, most listings first. */
-  areas: Array<{ name: string; href: string; count: number }>;
+  areas: Array<{ name: string; href: string; count: number; nearby?: boolean }>;
   /** Listings not already linked from one of those area pages (all of them when there are none). */
   listings: Array<{ name: string; href: string; area?: string }>;
   /** Operators with centres in the city (coworking only), most centres first. */
@@ -87,6 +87,7 @@ async function build(vertical: SpaceVertical): Promise<Built> {
       name: page.name || page.locality,
       href: `/${segment}/${encodeURIComponent(page.city)}/${encodeURIComponent(page.locality)}`,
       count: page.count,
+      nearby: page.nearby,
     });
     for (const slug of page.slugs) linkedFromArea.add(slug);
   }
@@ -139,7 +140,8 @@ async function build(vertical: SpaceVertical): Promise<Built> {
 
   for (const dir of byCity.values()) {
     dir.buildings.sort((a, b) => b.count - a.count || byName(a, b));
-    dir.areas.sort((a, b) => b.count - a.count || byName(a, b));
+    // Areas with their own listings first; "nearby" areas (counts include neighbouring areas) after them.
+    dir.areas.sort((a, b) => Number(!!a.nearby) - Number(!!b.nearby) || b.count - a.count || byName(a, b));
     dir.listings.sort((a, b) => byName(a, b) || (a.area ?? "").localeCompare(b.area ?? ""));
   }
   return { at: Date.now(), byCity };

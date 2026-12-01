@@ -1,6 +1,6 @@
 import { cache } from "react";
 
-import { buildPgColivingLocationPageParams } from "@/lib/pg-list-priority";
+import { buildPgColivingCityPageParams, buildPgColivingLocationPageParams } from "@/lib/pg-list-priority";
 import { getCatalogCityIdBySlug } from "@/services/catalog-city-id";
 import {
   loadMicroLocationsByCitySpaceType,
@@ -14,8 +14,10 @@ import {
   getCityPageData,
   getLocationPageData,
 } from "@/services/mock-db";
+import { countNearbyInIndex, loadNearbyPgs, localityPoint } from "@/services/nearby-listings";
 import { fetchPgList } from "@/services/pg-api";
 import type { LocationPageData } from "@/types";
+import type { PgDetail } from "@/types/pg.model";
 import { toTitleCase } from "@/utils/format";
 
 function localityNameFromCityFallback(
@@ -164,4 +166,35 @@ export async function resolveColivingLocalityForPgList(
 ): Promise<string | null> {
   const resolved = await resolveColivingLocalityName(citySlug, locationSegment);
   return resolved?.localityName ?? null;
+}
+
+export type ColivingNearby = {
+  items: PgDetail[];
+  distanceBySlug: Record<string, number>;
+  onAreaSlugs: string[];
+  total: number;
+  mode: "near" | "city";
+};
+
+/**
+ * For an area page with no PGs tagged with the area: the PGs nearest to it (by map point), or, when none
+ * are within reach, a few popular PGs in the city so the visitor still has options.
+ */
+export async function loadColivingNearby(page: LocationPageData, locationSegment: string): Promise<ColivingNearby> {
+  const catalogCityId = page.catalogCityId ?? getCatalogCityIdBySlug(page.citySlug) ?? undefined;
+  const point = await localityPoint("coliving", catalogCityId, locationSegment);
+  if (point) {
+    const near = await loadNearbyPgs(page.city.name, point, page.locationName);
+    if (near.items.length) return { ...near, mode: "near" };
+  }
+  const city = await fetchPgList(buildPgColivingCityPageParams(catalogCityId, page.city.name, { limit: 12, page: 1 }));
+  return { items: city.data, distanceBySlug: {}, onAreaSlugs: [], total: 0, mode: "city" };
+}
+
+/** PGs within reach of the area, from the listing index (for robots / sitemap decisions). */
+export async function colivingNearbyCount(page: LocationPageData, locationSegment: string): Promise<number> {
+  const catalogCityId = page.catalogCityId ?? getCatalogCityIdBySlug(page.citySlug) ?? undefined;
+  if (!catalogCityId) return 0;
+  const point = await localityPoint("coliving", catalogCityId, locationSegment);
+  return point ? countNearbyInIndex("coliving", catalogCityId, point, page.city.name) : 0;
 }

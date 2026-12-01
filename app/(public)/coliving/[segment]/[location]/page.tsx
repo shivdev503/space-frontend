@@ -11,12 +11,15 @@ import { colivingLocalitySeo } from "@/lib/seo-templates";
 import { ColivingLocationPage } from "@/modules/coliving/coliving-location-page";
 import {
   COLIVING_LOCALITY_PAGE_SIZE,
+  colivingNearbyCount,
   getColivingLocationPageContent,
+  loadColivingNearby,
   loadColivingLocalityPgs,
   loadColivingLocalityPgsPage,
 } from "@/services/coliving-location";
 import { colivingMarketStats } from "@/services/market-stats";
 import { colivingAreaInsights } from "@/services/area-insights";
+import { NEARBY_MIN_FOR_INDEX } from "@/services/nearby-listings";
 import { getSeoBySlug } from "@/services/seo-content";
 
 type PageProps = {
@@ -37,10 +40,12 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     `/coliving/${page.citySlug}/${page.locationSlug}`,
     colivingLocalitySeo(page.locationName, page.city.name, stats),
   );
-  // A real locality with no PGs yet is a thin page.
-  return pgList.totalRecords === 0
-    ? { ...metadata, robots: { index: false, follow: true } }
-    : withPageMetadata(metadata, sp);
+  if (pgList.totalRecords > 0) return withPageMetadata(metadata, sp);
+  // No PGs tagged with the area: the page shows the nearest ones. Worth indexing only when there are enough.
+  const nearby = await colivingNearbyCount(page, location);
+  return nearby >= NEARBY_MIN_FOR_INDEX.coliving
+    ? withPageMetadata(metadata, sp)
+    : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function ColivingLocationRoute({ params, searchParams }: PageProps) {
@@ -62,6 +67,9 @@ export default async function ColivingLocationRoute({ params, searchParams }: Pa
   // A page number past the end is not a page.
   if (pgPage > 1 && pgList.data.length === 0) notFound();
 
+  // No PGs tagged with the area (roads, landmarks…): show the nearest ones instead.
+  const nearby = pgList.totalRecords === 0 ? await loadColivingNearby(data, location) : null;
+
   return (
     <ColivingLocationPage
       data={{
@@ -75,6 +83,7 @@ export default async function ColivingLocationRoute({ params, searchParams }: Pa
       pgPage={pgPage}
       pgTotalPages={Math.max(1, Math.ceil(pgList.totalRecords / COLIVING_LOCALITY_PAGE_SIZE))}
       insights={insights}
+      nearby={nearby}
     />
   );
 }

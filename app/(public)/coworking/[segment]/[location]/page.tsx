@@ -12,6 +12,8 @@ import { VerticalLocationPage } from "@/modules/location-pages/vertical-location
 import { getVerticalLocationPageContent, loadInitialCoworkingListing } from "@/services/coworking-api";
 import { coworkingMarketStats } from "@/services/market-stats";
 import { coworkingAreaInsights } from "@/services/area-insights";
+import { NEARBY_MIN_FOR_INDEX, coworkingNearbyCount, loadCoworkingNearby } from "@/services/nearby-listings";
+import { pageFromSearchParams } from "@/lib/pagination-metadata";
 import { getSeoBySlug } from "@/services/seo-content";
 
 export async function generateMetadata({
@@ -31,9 +33,12 @@ export async function generateMetadata({
     `/coworking/${page.citySlug}/${page.locationSlug}`,
     coworkingLocalitySeo(page.locationName, page.city.name, stats),
   );
-  // A real locality with no spaces yet is a thin page.
-  if (page.totalSpaces === 0) return { ...metadata, robots: { index: false, follow: true } };
-  return withPageMetadata(metadata, sp);
+  if (page.totalSpaces > 0) return withPageMetadata(metadata, sp);
+  // No spaces tagged with the area: the page shows the nearest ones. Worth indexing only when there are enough.
+  const nearby = page.catalogCityId ? await coworkingNearbyCount(page.catalogCityId, location) : 0;
+  return nearby >= NEARBY_MIN_FOR_INDEX.coworking && pageFromSearchParams(sp) === 1
+    ? withPageMetadata(metadata, sp)
+    : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function CoworkingLocationPage({
@@ -56,10 +61,16 @@ export default async function CoworkingLocationPage({
     loadInitialCoworkingListing(data.catalogCityId ?? "", sp, data.workspaceMicroLocationId),
     coworkingAreaInsights(data.citySlug, data.city.name, data.locationName, data.locationSlug),
   ]);
+  // No spaces tagged with the area (roads, landmarks…): show the nearest ones instead.
+  const nearbyCoworking =
+    !initialCoworkingListing?.rows.length && data.totalSpaces === 0 && data.catalogCityId
+      ? await loadCoworkingNearby(data.catalogCityId, location, data.locationName, data.city.name)
+      : null;
   return (
     <VerticalLocationPage
       data={{
         ...data,
+        nearbyCoworking,
         title: seoPageTitleOrFallback(seo, data.title),
         // CMS FAQs win; otherwise FAQs answered from this area's own listings (not the generic template).
         faqs: seoFaqsOrFallback(seo, insights?.faqs.length ? insights.faqs : data.faqs),

@@ -262,6 +262,14 @@ export type LocationPageData = {
    */
   workspaceMicroLocationId?: string;
   initialCoworkingListing?: InitialCoworkingListing;
+  /** Coworking area with no spaces of its own: the nearest spaces (or popular ones in the city). */
+  nearbyCoworking?: {
+    items: CoworkingModel.WorkSpace[];
+    distanceBySlug: Record<string, number>;
+    onAreaSlugs: string[];
+    total: number;
+    mode: "near" | "city";
+  } | null;
   citySlug: string;
   locationSlug: string;
   locationName: string;

@@ -10,6 +10,8 @@ import { AreaInsightsSection } from "@/modules/location-pages/components/area-in
 import { FAQSection } from "@/modules/location-pages/components/faq-section";
 import type { AreaInsights } from "@/services/area-insights";
 import { LocationListingExperience } from "@/modules/location-pages/components/location-listing-experience";
+import { NearbyWorkspacesSection } from "@/modules/location-pages/components/nearby-listings-section";
+import { NEARBY_KM } from "@/services/nearby-listings";
 import { getCatalogCityIdBySlug } from "@/services/catalog-city-id";
 import { LocationPageData } from "@/types";
 import { formatCurrency } from "@/utils/format";
@@ -59,7 +61,10 @@ export function VerticalLocationPage({
     <>
       <ListingItemListJsonLd
         name={data.title}
-        items={(data.initialCoworkingListing?.rows ?? []).map((w) => ({ name: w.name, href: `/coworking/${w.slug.trim()}` }))}
+        items={(data.initialCoworkingListing?.rows ?? data.nearbyCoworking?.items ?? []).map((w) => ({
+          name: w.name,
+          href: `/coworking/${w.slug.trim()}`,
+        }))}
       />
       <section className="relative overflow-hidden pb-4 pt-10 sm:pb-6 sm:pt-14">
         <div className="absolute inset-x-0 top-0 -z-10 h-[24rem] bg-[radial-gradient(circle_at_top_left,rgba(48,88,215,0.12),transparent_30%),linear-gradient(180deg,#f8fbff_0%,#ffffff_94%)]" />
@@ -92,7 +97,21 @@ export function VerticalLocationPage({
 
       <section className="pb-14 sm:pb-20">
         <Container>
-          <LocationListingExperience data={data} />
+          {data.nearbyCoworking?.items.length ? (
+            <NearbyWorkspacesSection
+              items={data.nearbyCoworking.items}
+              distanceBySlug={data.nearbyCoworking.distanceBySlug}
+              onAreaSlugs={data.nearbyCoworking.onAreaSlugs}
+              total={data.nearbyCoworking.total}
+              mode={data.nearbyCoworking.mode}
+              radiusKm={NEARBY_KM}
+              areaName={data.locationName}
+              cityName={data.city.name}
+              cityHref={`/coworking/${data.citySlug}`}
+            />
+          ) : (
+            <LocationListingExperience data={data} />
+          )}
         </Container>
       </section>
 

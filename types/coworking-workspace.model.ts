@@ -67,6 +67,9 @@ export namespace CoworkingModel {
     slug?: string;
     /** Workspace list `micro_location` value when different from `id`. */
     key?: string;
+    /** Map point of the area (catalog), used to find the nearest listings when none are tagged with it. */
+    lat?: number;
+    lng?: number;
   }
 
   export interface Location {

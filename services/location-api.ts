@@ -37,6 +37,15 @@ export function slugifyMicroLocationName(name: string): string {
 }
 
 /** Wire: `{ message, data: microLocations[], totleRecords }`. */
+/** The area's map point from the catalog row, when it has a usable one. */
+function pointOf(row: Record<string, unknown>): { lat?: number; lng?: number } {
+  const lat = Number(row.latitude);
+  const lng = Number(row.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) return {};
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return {};
+  return { lat, lng };
+}
+
 function microLocationsFromWire(raw: unknown): MicroLocation[] {
   if (!isRecord(raw) || !Array.isArray(raw.data)) return [];
   const out: MicroLocation[] = [];
@@ -77,6 +86,7 @@ function microLocationsFromWire(raw: unknown): MicroLocation[] {
       for_coLiving: forColiving,
       slug,
       key: key || undefined,
+      ...pointOf(row),
     });
   }
   return out;

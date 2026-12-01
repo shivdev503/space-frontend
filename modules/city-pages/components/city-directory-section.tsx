@@ -55,6 +55,7 @@ export async function CityDirectorySection({ vertical, citySlug, cityName }: Cit
                       </span>
                       <span className="mt-0.5 block text-xs text-muted">
                         {area.count} {area.count === 1 ? noun.one : noun.many}
+                        {area.nearby ? " nearby" : ""}
                       </span>
                     </span>
                     <ArrowUpRight
