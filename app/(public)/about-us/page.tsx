@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata(
   "About Us: Who Runs SpaceWallah | SpaceWallah",
-  "Meet SpaceWallah founder Komal Raj and Spacewallah Enterprises in Sector 38, Gurugram: what we do, how we earn, and our company details.",
+  "Meet SpaceWallah founder and CEO Shivam Maheshwari, co-founder Komal Raj and Spacewallah Enterprises in Sector 38, Gurugram: what we do, how we earn, and our company details.",
   "/about-us",
 );
 

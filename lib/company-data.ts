@@ -3,7 +3,11 @@ export const COMPANY = {
   brand: "SpaceWallah",
   legalName: "Spacewallah Enterprises",
   gstin: "09NEHPK6300D1ZI",
-  founder: { name: "Komal Raj", role: "Founder", photo: "/komal-raj-founder.webp" },
+  /** Leadership, in the order shown on the About page. The first is the Organization schema's main founder. */
+  founders: [
+    { id: "shivam-maheshwari", name: "Shivam Maheshwari", role: "Founder & CEO", photo: "/shivam-maheshwari-founder-ceo.webp" },
+    { id: "komal-raj", name: "Komal Raj", role: "Co-founder", photo: "/komal-raj-founder.webp" },
+  ],
   office: {
     street: "Unit 309, 3rd Floor, Tower A, ElevenBay (formerly SAS Tower)",
     area: "Near Medanta Hospital, Medicity, Sector 38",

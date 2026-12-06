@@ -70,7 +70,7 @@ const H2 = "font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:t
 const LINK = "font-medium text-[color:var(--color-brand)] hover:underline";
 
 export function AboutPage({ stats }: { stats: AboutStat[] }) {
-  const { founder, office, registered } = COMPANY;
+  const { founders, office, registered } = COMPANY;
 
   return (
     <>
@@ -105,24 +105,33 @@ export function AboutPage({ stats }: { stats: AboutStat[] }) {
         </Container>
       </section>
 
-      <section id="founder" className="scroll-mt-28 bg-[#f9f8f5] py-10 sm:py-14">
+      <section id="founders" className="scroll-mt-28 bg-[#f9f8f5] py-10 sm:py-14">
         <Container className="max-w-[1100px]">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10">
-            <Image
-              src={founder.photo}
-              alt={`${founder.name}, ${founder.role.toLowerCase()} of ${COMPANY.brand}`}
-              width={640}
-              height={640}
-              className="aspect-square w-full max-w-[280px] shrink-0 rounded-2xl object-cover"
-            />
-            <div>
-              <h2 className={H2}>Our founder</h2>
-              <p className="mt-4 text-xl font-semibold text-ink">{founder.name}</p>
-              <p className="mt-1 text-[0.95rem] text-muted">
-                {founder.role}, {COMPANY.brand}
-              </p>
-            </div>
-          </div>
+          <h2 className={H2}>Our founders</h2>
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-8">
+            {founders.map((person) => (
+              <li
+                key={person.id}
+                id={person.id}
+                className="flex scroll-mt-28 items-center gap-5 rounded-2xl border border-slate-200/70 bg-white p-4 sm:p-5"
+              >
+                <Image
+                  src={person.photo}
+                  alt={`${person.name}, ${person.role.toLowerCase()} of ${COMPANY.brand}`}
+                  width={640}
+                  height={640}
+                  sizes="(min-width: 640px) 160px, 112px"
+                  className="aspect-square w-28 shrink-0 rounded-2xl object-cover sm:w-40"
+                />
+                <div className="min-w-0">
+                  <p className="text-lg font-semibold text-ink sm:text-xl">{person.name}</p>
+                  <p className="mt-1 text-[0.95rem] text-muted">
+                    {person.role}, {COMPANY.brand}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 

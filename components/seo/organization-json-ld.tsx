@@ -18,14 +18,14 @@ export function OrganizationJsonLd({ aboutPath }: { aboutPath?: string } = {}) {
         name: APP_NAME,
         legalName: COMPANY.legalName,
         taxID: COMPANY.gstin,
-        founder: {
+        founder: COMPANY.founders.map((person) => ({
           "@type": "Person",
-          "@id": `${siteUrl}/#founder`,
-          name: COMPANY.founder.name,
-          jobTitle: COMPANY.founder.role,
-          image: absoluteUrl(COMPANY.founder.photo),
+          "@id": `${siteUrl}/#${person.id}`,
+          name: person.name,
+          jobTitle: person.role,
+          image: absoluteUrl(person.photo),
           worksFor: { "@id": organizationId },
-        },
+        })),
         address: {
           "@type": "PostalAddress",
           streetAddress: `${COMPANY.office.street}, ${COMPANY.office.area}`,
