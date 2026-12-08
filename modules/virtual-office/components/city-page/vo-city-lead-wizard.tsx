@@ -134,7 +134,7 @@ export function VoCityLeadWizard({
       </div>
 
       <div className="flex flex-wrap gap-2.5 border-b border-[#EAE7E0] px-5 pb-4 sm:px-[22px]">
-        {["Zero brokerage", "99% GST approval", "Expert guidance"].map((line) => (
+        {["Zero brokerage", "GST support", "Expert guidance"].map((line) => (
           <span key={line} className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#444]">
             <span className="font-bold text-emerald-600">✓</span>
             {line}
