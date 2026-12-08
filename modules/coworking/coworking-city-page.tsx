@@ -6,6 +6,7 @@ import { CityDirectorySection } from "@/modules/city-pages/components/city-direc
 import { CityPageHero } from "@/modules/city-pages/components/city-page-hero";
 import { CityPageLeadCtaBand } from "@/modules/city-pages/components/city-page-lead-cta-band";
 import { PopularLocalitiesRail } from "@/modules/city-pages/components/popular-localities-rail";
+import { CoworkingCallButton } from "@/modules/coworking/components/coworking-call-button";
 import { CoworkingCityListing } from "@/modules/coworking/components/coworking-city-listing";
 import type { CityPageData } from "@/types";
 
@@ -42,6 +43,7 @@ export function CoworkingCityPage({ data }: { data: CityPageData }) {
         vertical={data.vertical}
       />
       <CityPageFaqSection pageTitle={data.title} faqs={data.faqs} />
+      <CoworkingCallButton citySlug={data.city.slug} />
     </>
   );
 }

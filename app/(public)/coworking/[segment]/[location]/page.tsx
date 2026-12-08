@@ -9,6 +9,7 @@ import { seoFaqsOrFallback } from "@/lib/seo-page-faqs";
 import { seoPageTitleOrFallback } from "@/lib/seo-page-title";
 import { coworkingLocalitySeo } from "@/lib/seo-templates";
 import { VerticalLocationPage } from "@/modules/location-pages/vertical-location-page";
+import { CoworkingCallButton } from "@/modules/coworking/components/coworking-call-button";
 import { getVerticalLocationPageContent, loadInitialCoworkingListing } from "@/services/coworking-api";
 import { coworkingMarketStats } from "@/services/market-stats";
 import { coworkingAreaInsights } from "@/services/area-insights";
@@ -67,16 +68,19 @@ export default async function CoworkingLocationPage({
       ? await loadCoworkingNearby(data.catalogCityId, location, data.locationName, data.city.name)
       : null;
   return (
-    <VerticalLocationPage
-      data={{
-        ...data,
-        nearbyCoworking,
-        title: seoPageTitleOrFallback(seo, data.title),
-        // CMS FAQs win; otherwise FAQs answered from this area's own listings (not the generic template).
-        faqs: seoFaqsOrFallback(seo, insights?.faqs.length ? insights.faqs : data.faqs),
-        initialCoworkingListing,
-      }}
-      insights={insights}
-    />
+    <>
+      <VerticalLocationPage
+        data={{
+          ...data,
+          nearbyCoworking,
+          title: seoPageTitleOrFallback(seo, data.title),
+          // CMS FAQs win; otherwise FAQs answered from this area's own listings (not the generic template).
+          faqs: seoFaqsOrFallback(seo, insights?.faqs.length ? insights.faqs : data.faqs),
+          initialCoworkingListing,
+        }}
+        insights={insights}
+      />
+      <CoworkingCallButton citySlug={data.citySlug} areaSlug={data.locationSlug} />
+    </>
   );
 }
