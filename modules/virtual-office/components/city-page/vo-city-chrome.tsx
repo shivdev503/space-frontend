@@ -2,11 +2,13 @@
 
 import { Phone } from "lucide-react";
 
-import { CONTACT_PHONE_HREF } from "@/lib/contact-data";
 import { pushDataLayer } from "@/lib/gtm";
 import { formatInrPrice, getCityLowestMonthlyPrice, type VirtualOfficeCatalogCity } from "@/lib/virtual-office-city-catalog";
 import { VoDarkButton } from "@/modules/virtual-office/components/city-page/vo-city-design";
 import { useVoCityLead } from "@/modules/virtual-office/components/city-page/vo-city-lead-context";
+
+/** Number the floating call button dials (virtual office city pages only; the site-wide number stays in contact-data). */
+const VO_CALL_HREF = "tel:+918796483232";
 
 export function VoCityMobileBar({ catalog, citySlug }: { catalog: VirtualOfficeCatalogCity; citySlug: string }) {
   const { openLead } = useVoCityLead();
@@ -16,7 +18,7 @@ export function VoCityMobileBar({ catalog, citySlug }: { catalog: VirtualOfficeC
     <>
       {/* Round "call now" button floating at the bottom right, just above the bar's Get Prices button. */}
       <a
-        href={CONTACT_PHONE_HREF}
+        href={VO_CALL_HREF}
         onClick={() => pushDataLayer({ event: "call_click", placement: "vo_city_mobile_float", city: citySlug })}
         aria-label="Call SpaceWallah now"
         title="Call now"
