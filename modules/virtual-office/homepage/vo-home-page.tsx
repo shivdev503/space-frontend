@@ -37,7 +37,7 @@ import {
   VoCityFinalCta,
   VoCityReviewsSection,
 } from "@/modules/virtual-office/components/city-page/vo-city-sections";
-import { VO_HOME_CITIES, VO_HOME_FAQS, type VoHomeCity } from "@/modules/virtual-office/homepage/vo-home-content";
+import { VO_HOME_CITIES, VO_HOME_FAQS } from "@/modules/virtual-office/homepage/vo-home-content";
 import { cn } from "@/utils/cn";
 
 const homeCatalog = getVirtualOfficeHomepageCatalog();
@@ -93,7 +93,6 @@ const NEEDS = ["Business Address", "GST Registration", "Company Registration"] a
 
 function VoHomeHero() {
   const [selected, setSelected] = useState(VO_HOME_CITIES[0].slug);
-  const city = VO_HOME_CITIES.find((c) => c.slug === selected) ?? VO_HOME_CITIES[0];
 
   return (
     <section className="bg-[#F5F9F7] pb-16 pt-5 sm:pb-20 lg:pb-14">
@@ -106,8 +105,8 @@ function VoHomeHero() {
           <span className="font-medium text-ink">Virtual Office</span>
         </nav>
 
-        <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1fr_0.98fr] lg:gap-14">
-          <div className="min-w-0">
+        <div className="mt-8">
+          <div className="min-w-0 max-w-[44rem]">
             <h1 className="vo-display text-[2.5rem] font-extrabold leading-[1.04] tracking-[-0.04em] text-ink sm:text-[3.25rem] lg:text-[3.1rem] xl:text-[3.4rem]">
               Virtual Office in India{" "}
               <span className="block text-brand">for GST and Company Registration</span>
@@ -129,8 +128,6 @@ function VoHomeHero() {
               ))}
             </ul>
           </div>
-
-          <VoHomeCityPicker selected={selected} onSelect={setSelected} city={city} />
         </div>
       </VoWrap>
     </section>
@@ -224,74 +221,6 @@ function VoHomeHeroForm({ selected, onSelect }: { selected: string; onSelect: (s
   );
 }
 
-function VoHomeCityPicker({
-  selected,
-  onSelect,
-  city,
-}: {
-  selected: string;
-  onSelect: (slug: string) => void;
-  city: VoHomeCity;
-}) {
-  return (
-    <div className="relative overflow-hidden rounded-[28px] bg-[#0B3B2E] p-5 shadow-[0_30px_80px_rgba(11,59,46,0.28)] sm:p-8">
-      <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-72 rounded-[48px] bg-white/[0.04]" aria-hidden />
-      <div className="pointer-events-none absolute right-24 top-1/3 h-56 w-36 rounded-[48px] bg-white/[0.04]" aria-hidden />
-      <div className="pointer-events-none absolute -right-8 top-1/3 h-56 w-28 rounded-[48px] bg-white/[0.04]" aria-hidden />
-
-      <div className="relative flex items-center justify-between gap-3">
-        <h2 className="vo-display text-[1.4rem] font-extrabold tracking-[-0.02em] text-white">Pick your city</h2>
-        <span className="rounded-full bg-[#12B886]/20 px-3 py-1 text-[13px] font-bold text-[#5EE6B4]">
-          0% brokerage
-        </span>
-      </div>
-
-      <div className="relative mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        {VO_HOME_CITIES.map((c) => {
-          const active = c.slug === selected;
-          return (
-            <button
-              key={c.slug}
-              type="button"
-              onClick={() => onSelect(c.slug)}
-              aria-pressed={active}
-              className={cn(
-                "rounded-xl border px-4 py-2.5 text-left transition",
-                active
-                  ? "border-[#12B886] bg-[#12B886] text-ink"
-                  : "border-white/15 bg-white/[0.06] text-white hover:border-white/35",
-              )}
-            >
-              <span className="block text-[15px] font-bold">{c.name}</span>
-              <span className={cn("block text-[11px] font-bold", active ? "text-ink opacity-80" : "text-white/70")}>
-                GST {c.code}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="relative mt-6 flex flex-col gap-4 rounded-2xl bg-white p-5 sm:flex-row sm:items-center">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[#12B886] text-ink">
-          <span className="text-center leading-none">
-            <span className="block text-[9px] font-bold uppercase tracking-wide">Code</span>
-            <span className="vo-display block text-[1.5rem] font-extrabold">{city.code}</span>
-          </span>
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="vo-display text-[1.15rem] font-extrabold tracking-[-0.01em] text-ink">
-            Virtual office in {city.name}
-          </p>
-          <p className="text-[14px] text-muted">{city.state} GST · Documents in 24 to 48 hrs</p>
-        </div>
-        <VoDarkButton href={`/virtual-office/${city.slug}`} className="shrink-0 px-4 py-3 text-[14px]">
-          Get price
-        </VoDarkButton>
-      </div>
-    </div>
-  );
-}
-
 /* ───────────────────────── Stats ───────────────────────── */
 
 function VoHomeStats() {
@@ -355,19 +284,19 @@ function VoHomeCities() {
         </button>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4">
         {VO_HOME_CITIES.map((city) => (
           <Link
             key={city.slug}
             href={`/virtual-office/${city.slug}`}
-            className="group relative isolate flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[20px] bg-[#0B3B2E] p-5 shadow-[0_10px_30px_rgba(11,59,46,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(11,59,46,0.22)] sm:aspect-[5/4]"
+            className="group relative isolate flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl bg-[#0B3B2E] p-3 shadow-[0_10px_30px_rgba(11,59,46,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(11,59,46,0.22)] sm:aspect-[5/4] sm:rounded-[20px] sm:p-5"
           >
             {city.image ? (
               <Image
                 src={city.image}
                 alt={`Workspace in ${city.name}`}
                 fill
-                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 25vw, 50vw"
                 className="-z-20 object-cover transition duration-500 group-hover:scale-105"
               />
             ) : null}
@@ -377,18 +306,19 @@ function VoHomeCities() {
               aria-hidden
             />
 
-            <span className="self-end rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-bold text-ink shadow-sm backdrop-blur">
-              GST code {city.code}
+            <span className="self-end whitespace-nowrap rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold text-ink shadow-sm backdrop-blur sm:px-2.5 sm:py-1 sm:text-[12px]">
+              GST {city.code}
             </span>
 
             <span className="block [text-shadow:0_1px_12px_rgba(0,0,0,0.35)]">
-              <span className="vo-display block text-[1.5rem] font-extrabold leading-tight tracking-[-0.02em] text-white">
+              <span className="vo-display block text-[1.15rem] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[1.5rem]">
                 {city.name}
               </span>
-              <span className="block text-[14px] text-white/80">{city.state}</span>
-              <span className="mt-3 flex items-center justify-between border-t border-white/20 pt-3 text-[15px] font-bold text-[#5EE6B4]">
-                View virtual offices
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden />
+              <span className="block truncate text-[12px] text-white/80 sm:text-[14px]">{city.state}</span>
+              <span className="mt-2 flex items-center justify-between gap-1 border-t border-white/20 pt-2 text-[13px] font-bold text-[#5EE6B4] sm:mt-3 sm:pt-3 sm:text-[15px]">
+                <span className="sm:hidden">View offices</span>
+                <span className="hidden sm:inline">View virtual offices</span>
+                <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" aria-hidden />
               </span>
             </span>
           </Link>
