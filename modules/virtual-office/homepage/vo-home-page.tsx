@@ -289,7 +289,7 @@ function VoHomeCities() {
           <Link
             key={city.slug}
             href={`/virtual-office/${city.slug}`}
-            className="group relative isolate flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-2xl bg-[#0B3B2E] p-3 shadow-[0_10px_30px_rgba(11,59,46,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(11,59,46,0.22)] sm:aspect-[5/4] sm:rounded-[20px] sm:p-5"
+            className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-[#0B3B2E] p-3 shadow-[0_10px_30px_rgba(11,59,46,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(11,59,46,0.22)] sm:aspect-[4/3] sm:rounded-[20px] sm:p-4"
           >
             {city.image ? (
               <Image
@@ -311,13 +311,12 @@ function VoHomeCities() {
             </span>
 
             <span className="block [text-shadow:0_1px_12px_rgba(0,0,0,0.35)]">
-              <span className="vo-display block text-[1.15rem] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[1.5rem]">
+              <span className="vo-display block text-[1.1rem] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[1.35rem]">
                 {city.name}
               </span>
               <span className="block truncate text-[12px] text-white/80 sm:text-[14px]">{city.state}</span>
-              <span className="mt-2 flex items-center justify-between gap-1 border-t border-white/20 pt-2 text-[13px] font-bold text-[#5EE6B4] sm:mt-3 sm:pt-3 sm:text-[15px]">
-                <span className="sm:hidden">View offices</span>
-                <span className="hidden sm:inline">View virtual offices</span>
+              <span className="mt-1.5 flex items-center justify-between gap-1 border-t border-white/20 pt-1.5 text-[13px] font-bold text-[#5EE6B4] sm:mt-2.5 sm:pt-2.5 sm:text-[14px]">
+                View Offices
                 <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" aria-hidden />
               </span>
             </span>
