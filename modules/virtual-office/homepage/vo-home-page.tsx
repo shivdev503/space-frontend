@@ -363,7 +363,7 @@ function VoHomeCities() {
           <Link
             key={city.slug}
             href={`/virtual-office/${city.slug}`}
-            className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-[#12B886] p-3 shadow-[0_10px_30px_rgba(18,184,134,0.14)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(11,59,46,0.22)] sm:aspect-[4/3] sm:rounded-[20px] sm:p-4"
+            className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-slate-700 p-3 shadow-[0_10px_30px_rgba(15,23,42,0.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(11,59,46,0.22)] sm:aspect-[4/3] sm:rounded-[20px] sm:p-4"
           >
             {city.image ? (
               <Image
@@ -374,9 +374,9 @@ function VoHomeCities() {
                 className="-z-20 object-cover transition duration-500 group-hover:scale-105"
               />
             ) : null}
-            {/* Light at the top, deep at the bottom: the photo stays visible, the text stays readable. */}
+            {/* Clear at the top, a light dark fade at the bottom: the photo keeps its colours, the text stays readable. */}
             <span
-              className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(13,150,110,0)_0%,rgba(13,150,110,0.08)_30%,rgba(13,150,110,0.62)_55%,rgba(13,150,110,0.95)_100%)]"
+              className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0)_40%,rgba(0,0,0,0.35)_65%,rgba(0,0,0,0.62)_100%)]"
               aria-hidden
             />
 
