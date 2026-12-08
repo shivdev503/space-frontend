@@ -316,7 +316,7 @@ function VoHomeCities() {
               </span>
               <span className="block truncate text-[12px] text-white/80 sm:text-[14px]">{city.state}</span>
               <span className="mt-1.5 flex items-center justify-between gap-1 border-t border-white/20 pt-1.5 text-[13px] font-bold text-[#5EE6B4] sm:mt-2.5 sm:pt-2.5 sm:text-[14px]">
-                View Offices
+                View Price
                 <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" aria-hidden />
               </span>
             </span>
