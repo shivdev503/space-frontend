@@ -165,7 +165,7 @@ function VoHomeHeroForm({ selected, onSelect }: { selected: string; onSelect: (s
             onClick={() => setNeed(item)}
             className={cn(
               "rounded-[10px] px-2 py-2.5 text-[13px] font-semibold leading-tight transition sm:text-[15px]",
-              need === item ? "bg-[#0B3B2E] text-white" : "text-ink hover:bg-white",
+              need === item ? "bg-[#12B886] text-white" : "text-ink hover:bg-white",
             )}
           >
             {item}
@@ -213,7 +213,7 @@ function VoHomeHeroForm({ selected, onSelect }: { selected: string; onSelect: (s
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B3B2E] px-7 py-4 text-[17px] font-bold text-white transition hover:bg-[#0e4a3a] disabled:opacity-60 lg:col-span-2 xl:col-span-1"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#12B886] px-7 py-4 text-[17px] font-bold text-white transition hover:bg-[#10a678] disabled:opacity-60 lg:col-span-2 xl:col-span-1"
           >
             {pending ? "Sending…" : "Get Prices"}
             <ArrowRight className="h-4 w-4" aria-hidden />
@@ -237,14 +237,14 @@ function VoHomeCityPicker({
   city: VoHomeCity;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-[28px] bg-[#0B3B2E] p-5 shadow-[0_30px_80px_rgba(11,59,46,0.28)] sm:p-8">
-      <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-72 rounded-[48px] bg-white/[0.04]" aria-hidden />
-      <div className="pointer-events-none absolute right-24 top-1/3 h-56 w-36 rounded-[48px] bg-white/[0.04]" aria-hidden />
-      <div className="pointer-events-none absolute -right-8 top-1/3 h-56 w-28 rounded-[48px] bg-white/[0.04]" aria-hidden />
+    <div className="relative overflow-hidden rounded-[28px] bg-[#12B886] p-5 shadow-[0_30px_80px_rgba(18,184,134,0.30)] sm:p-8">
+      <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-72 rounded-[48px] bg-white/[0.08]" aria-hidden />
+      <div className="pointer-events-none absolute right-24 top-1/3 h-56 w-36 rounded-[48px] bg-white/[0.08]" aria-hidden />
+      <div className="pointer-events-none absolute -right-8 top-1/3 h-56 w-28 rounded-[48px] bg-white/[0.08]" aria-hidden />
 
       <div className="relative flex items-center justify-between gap-3">
         <h2 className="vo-display text-[1.4rem] font-extrabold tracking-[-0.02em] text-white">Pick your city</h2>
-        <span className="rounded-full bg-[#12B886]/20 px-3 py-1 text-[13px] font-bold text-[#5EE6B4]">
+        <span className="rounded-full bg-white/20 px-3 py-1 text-[13px] font-bold text-white">
           0% brokerage
         </span>
       </div>
@@ -261,12 +261,12 @@ function VoHomeCityPicker({
               className={cn(
                 "rounded-xl border px-4 py-2.5 text-left transition",
                 active
-                  ? "border-[#12B886] bg-[#12B886] text-ink"
-                  : "border-white/15 bg-white/[0.06] text-white hover:border-white/35",
+                  ? "border-white bg-white text-ink"
+                  : "border-white/30 bg-white/10 text-white hover:border-white/60",
               )}
             >
               <span className="block text-[15px] font-bold">{c.name}</span>
-              <span className={cn("block text-[11px] font-bold", active ? "text-ink opacity-80" : "text-white/70")}>
+              <span className={cn("block text-[11px] font-bold", active ? "text-[#12B886]" : "text-white/80")}>
                 GST {c.code}
               </span>
             </button>
@@ -275,7 +275,7 @@ function VoHomeCityPicker({
       </div>
 
       <div className="relative mt-6 flex flex-col gap-4 rounded-2xl bg-white p-5 sm:flex-row sm:items-center">
-        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[#12B886] text-ink">
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-[#12B886] text-white">
           <span className="text-center leading-none">
             <span className="block text-[9px] font-bold uppercase tracking-wide">Code</span>
             <span className="vo-display block text-[1.5rem] font-extrabold">{city.code}</span>
@@ -306,11 +306,11 @@ function VoHomeStats() {
   ];
 
   return (
-    <section className="bg-[#0B3B2E] py-8">
+    <section className="bg-[#12B886] py-8">
       <VoWrap className="grid grid-cols-2 gap-6 lg:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label}>
-            <p className="vo-display text-[1.6rem] font-extrabold tracking-[-0.03em] text-[#5EE6B4] sm:text-[2rem]">
+            <p className="vo-display text-[1.6rem] font-extrabold tracking-[-0.03em] text-white sm:text-[2rem]">
               {stat.value}
             </p>
             <p className="mt-0.5 text-[14px] font-medium text-white/90 sm:text-[15px]">{stat.label}</p>
@@ -328,7 +328,7 @@ function IconTile({ children, dark }: { children: ReactNode; dark?: boolean }) {
     <span
       className={cn(
         "grid h-12 w-12 place-items-center rounded-xl",
-        dark ? "bg-white/10 text-[#5EE6B4]" : "bg-[#E3F5EC] text-brand",
+        dark ? "bg-white/20 text-white" : "bg-[#E3F5EC] text-brand",
       )}
     >
       {children}
@@ -363,7 +363,7 @@ function VoHomeCities() {
           <Link
             key={city.slug}
             href={`/virtual-office/${city.slug}`}
-            className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-[#0B3B2E] p-3 shadow-[0_10px_30px_rgba(11,59,46,0.10)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(11,59,46,0.22)] sm:aspect-[4/3] sm:rounded-[20px] sm:p-4"
+            className="group relative isolate flex aspect-square flex-col justify-between overflow-hidden rounded-2xl bg-[#12B886] p-3 shadow-[0_10px_30px_rgba(18,184,134,0.14)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(11,59,46,0.22)] sm:aspect-[4/3] sm:rounded-[20px] sm:p-4"
           >
             {city.image ? (
               <Image
@@ -376,7 +376,7 @@ function VoHomeCities() {
             ) : null}
             {/* Light at the top, deep at the bottom: the photo stays visible, the text stays readable. */}
             <span
-              className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(7,42,34,0.10)_0%,rgba(7,42,34,0.12)_30%,rgba(7,42,34,0.62)_55%,rgba(7,42,34,0.94)_100%)]"
+              className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(13,150,110,0)_0%,rgba(13,150,110,0.08)_30%,rgba(13,150,110,0.62)_55%,rgba(13,150,110,0.95)_100%)]"
               aria-hidden
             />
 
@@ -389,7 +389,7 @@ function VoHomeCities() {
                 {city.name}
               </span>
               <span className="block truncate text-[12px] text-white/80 sm:text-[14px]">{city.state}</span>
-              <span className="mt-1.5 flex items-center justify-between gap-1 border-t border-white/20 pt-1.5 text-[13px] font-bold text-[#5EE6B4] sm:mt-2.5 sm:pt-2.5 sm:text-[14px]">
+              <span className="mt-1.5 flex items-center justify-between gap-1 border-t border-white/30 pt-1.5 text-[13px] font-bold text-white sm:mt-2.5 sm:pt-2.5 sm:text-[14px]">
                 View Price
                 <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" aria-hidden />
               </span>
@@ -446,7 +446,7 @@ function VoHomePlans() {
             className={cn(
               "relative flex flex-col rounded-[22px] p-8",
               plan.featured
-                ? "bg-[#0B3B2E] text-white shadow-[0_30px_70px_rgba(11,59,46,0.28)] lg:py-10"
+                ? "bg-[#12B886] text-white shadow-[0_30px_70px_rgba(11,59,46,0.28)] lg:py-10"
                 : "border border-[#E2EBE7] bg-white",
             )}
           >
@@ -482,13 +482,13 @@ function VoHomePlans() {
             >
               {plan.features.map((f) => (
                 <li key={f} className="flex items-center gap-3">
-                  <VoCheck className={plan.featured ? "text-[#5EE6B4]" : undefined} />
+                  <VoCheck className={plan.featured ? "text-white" : undefined} />
                   {f}
                 </li>
               ))}
             </ul>
             {plan.featured ? (
-              <VoGreenButton onClick={openLead} className="mt-8 w-full">
+              <VoGreenButton onClick={openLead} className="mt-8 w-full bg-white text-[#12B886] hover:bg-[#F5F9F7]">
                 Get Details and Pricing
               </VoGreenButton>
             ) : (
@@ -516,22 +516,22 @@ function VoHomeMultiState() {
   return (
     <section className="bg-white py-16 sm:py-24">
       <VoWrap>
-        <div className="grid items-center gap-10 rounded-[32px] bg-[#0B3B2E] px-6 py-12 sm:px-12 lg:grid-cols-2 lg:px-16 lg:py-16">
+        <div className="grid items-center gap-10 rounded-[32px] bg-[#12B886] px-6 py-12 sm:px-12 lg:grid-cols-2 lg:px-16 lg:py-16">
           <div>
-            <VoKicker className="text-[#5EE6B4]">For online sellers and growing brands</VoKicker>
+            <VoKicker className="text-white/90">For online sellers and growing brands</VoKicker>
             <VoHeading className="text-white">Need GST in More Than One State?</VoHeading>
             <p className="mt-5 max-w-[33rem] text-[17px] leading-[1.7] text-white/90">
               GST works state by state. Each new state needs its own GSTIN and a local address. We set up virtual
               offices in all your states with one expert and one plan.
             </p>
-            <VoGreenButton onClick={openLead} className="mt-8">
+            <VoGreenButton onClick={openLead} className="mt-8 bg-white text-[#12B886] hover:bg-[#F5F9F7]">
               Plan My Multi State GST →
             </VoGreenButton>
           </div>
           <ol className="space-y-3">
             {points.map(([title, text], index) => (
-              <li key={title} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-5">
-                <span className="vo-display text-[1.2rem] font-extrabold text-[#5EE6B4]">
+              <li key={title} className="flex gap-4 rounded-2xl border border-white/20 bg-white/10 p-5">
+                <span className="vo-display text-[1.2rem] font-extrabold text-white">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div>
@@ -644,7 +644,7 @@ function VoHomeDocsAndSteps() {
                   <span
                     className={cn(
                       "vo-display grid h-11 w-11 shrink-0 place-items-center rounded-full text-base font-extrabold",
-                      last ? "bg-[#0B3B2E] text-[#5EE6B4]" : "bg-[#12B886] text-ink",
+                      last ? "bg-[#12B886] text-white ring-4 ring-[#E3F5EC]" : "bg-[#12B886] text-white",
                     )}
                   >
                     {index + 1}
