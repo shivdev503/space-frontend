@@ -91,7 +91,7 @@ export function VoCityPageExperience({ data, catalog, cityDisplay, otherCities, 
           subtitle={`Prices from ${summary.lowestLabel} a month. Documents in 48 hours. Zero brokerage.`}
         />
 
-        <VoCityMobileBar catalog={catalog} />
+        <VoCityMobileBar catalog={catalog} citySlug={citySlug} />
       </div>
     </VoCityLeadProvider>
   );

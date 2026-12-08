@@ -234,3 +234,21 @@ img {
     grid-template-columns: var(--label-w) repeat(var(--n), minmax(0, 1fr));
   }
 }
+
+/* Virtual office city page: "Call Now" in the mobile bar. A soft ring and a small phone wiggle every few seconds. */
+@keyframes vo-call-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+@keyframes vo-call-wiggle {
+  0%, 84%, 100% { transform: rotate(0deg); }
+  87% { transform: rotate(-14deg); }
+  90% { transform: rotate(12deg); }
+  93% { transform: rotate(-10deg); }
+  96% { transform: rotate(6deg); }
+}
+.vo-call-ring { animation: vo-call-ring 2s ease-out infinite; }
+.vo-call-icon { animation: vo-call-wiggle 3.5s ease-in-out infinite; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .vo-call-ring, .vo-call-icon { animation: none; }
+}
