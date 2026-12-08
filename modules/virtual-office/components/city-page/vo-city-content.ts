@@ -229,30 +229,3 @@ export function getVoCityFaqs(cityDisplay: string, summary: VoCitySummary, state
 
   return faqs;
 }
-
-export const VO_REVIEWS = [
-  {
-    quote:
-      "Got my GSTIN in 6 days. The NOC, agreement and utility bill all lined up, so there was zero rejection. I never had to travel once.",
-    initials: "AS",
-    name: "Aarav Sharma",
-    role: "D2C e-commerce brand",
-    plan: "GST Registration",
-  },
-  {
-    quote:
-      "The team shortlisted three options for us. No pressure and no brokerage. Clients noticed the new address on our invoices right away.",
-    initials: "RT",
-    name: "Rohit Talwar",
-    role: "SaaS startup",
-    plan: "Company Registration",
-  },
-  {
-    quote:
-      "As a marketplace seller I needed a new GSTIN fast. Filed on a Monday and had the certificate by the next week. The helpdesk actually replied.",
-    initials: "SP",
-    name: "Sneha Patel",
-    role: "Marketplace seller",
-    plan: "GST Registration",
-  },
-] as const;

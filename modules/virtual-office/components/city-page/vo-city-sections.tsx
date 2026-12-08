@@ -1,5 +1,6 @@
 "use client";
 
+import { GOOGLE_REVIEW_AVERAGE, GOOGLE_REVIEWS, googleReviewsFor, reviewerInitials } from "@/lib/google-reviews";
 import {
   Briefcase,
   FileCheck2,
@@ -19,7 +20,6 @@ import { FormEvent, useCallback, useState, type ReactNode } from "react";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/lib/contact-data";
 import { formatInrPrice } from "@/lib/virtual-office-city-catalog";
 import {
-  VO_REVIEWS,
   VO_SHARE_DOCS,
   type VoCityArea,
   type VoCitySummary,
@@ -720,11 +720,13 @@ type VoReviewCard = {
   rating?: number;
 };
 
-const STATIC_REVIEW_CARDS: VoReviewCard[] = VO_REVIEWS.map((r) => ({
-  quote: r.quote,
-  initials: r.initials,
+/** Real Google reviews of SpaceWallah, virtual office ones first; used when the page has none of its own. */
+const STATIC_REVIEW_CARDS: VoReviewCard[] = googleReviewsFor("virtual-office").map((r) => ({
+  quote: r.text,
+  initials: reviewerInitials(r.name),
   name: r.name,
-  subtitle: `${r.role} · ${r.plan}`,
+  subtitle: "Google review",
+  rating: r.rating,
 }));
 
 function initialsOf(name: string): string {
@@ -823,10 +825,12 @@ export function VoCityReviewsSection({
           ) : null
         ) : (
           <div className="flex items-center gap-4 self-start rounded-2xl border border-[#E2EBE7] bg-white px-5 py-3.5 sm:self-auto">
-            <span className="vo-display text-[2rem] font-extrabold text-ink">4.8</span>
+            <span className="vo-display text-[2rem] font-extrabold text-ink">{GOOGLE_REVIEW_AVERAGE.toFixed(1)}</span>
             <span className="text-[14px] leading-snug text-muted">
               out of 5 rating
-              <b className="block font-bold text-ink">512 verified businesses</b>
+              <b className="block font-bold text-ink">
+                from {GOOGLE_REVIEWS.length} Google reviews
+              </b>
             </span>
           </div>
         )}
