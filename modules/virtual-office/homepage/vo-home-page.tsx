@@ -202,7 +202,7 @@ function VoHomeHeroForm({ selected, onSelect }: { selected: string; onSelect: (s
               autoComplete="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+91 98765 43210"
+              placeholder="Enter your number"
               className="w-full bg-transparent text-[17px] font-semibold text-ink outline-none placeholder:text-[#7D8A86]"
             />
           </label>
