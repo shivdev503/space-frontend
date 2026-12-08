@@ -235,10 +235,10 @@ img {
   }
 }
 
-/* Virtual office city page: "Call Now" in the mobile bar. A soft ring and a small phone wiggle every few seconds. */
+/* Virtual office city page: floating mobile "call now" button. A soft ring and a small phone wiggle every few seconds. */
 @keyframes vo-call-ring {
-  0% { transform: scale(1); opacity: 0.7; }
-  70%, 100% { transform: scale(1.9); opacity: 0; }
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
 }
 @keyframes vo-call-wiggle {
   0%, 84%, 100% { transform: rotate(0deg); }
