@@ -14,6 +14,7 @@ import { toPhone10 } from "@/lib/phone-norm";
 import { buildUserEnquiryBody } from "@/lib/user-enquiry-payload";
 import { submitUserEnquiry, UserEnquiryError } from "@/services/user-enquiry-api";
 import { cn } from "@/utils/cn";
+import { displayPlaceName } from "@/utils/format";
 
 const SEAT_OPTIONS = ["1–5", "6–15", "16–50", "50+"] as const;
 const ANY_AREA = "Any area";
@@ -172,7 +173,7 @@ export function CoworkingLeadForm({
               <div className="flex flex-wrap gap-2">
                 {areaChips.map((opt) => (
                   <Chip key={opt} active={area === opt} onClick={() => setArea(area === opt ? "" : opt)}>
-                    {opt}
+                    {displayPlaceName(opt)}
                   </Chip>
                 ))}
               </div>

@@ -14,6 +14,11 @@ export function toTitleCase(value: string) {
 }
 
 /** City name as written in headings: the API says "Gurugram", the site uses "Gurgaon". */
+/** Area or place labels with "Gurugram" shown as "Gurgaon" (e.g. "MG Road Gurugram"). */
+export function displayPlaceName(name: string | undefined | null): string {
+  return (name ?? "").replace(/\bGurugram\b/gi, "Gurgaon");
+}
+
 export function displayCityName(name: string | undefined | null): string {
   const n = (name ?? "").trim();
   return /^gurugram$/i.test(n) ? "Gurgaon" : n;

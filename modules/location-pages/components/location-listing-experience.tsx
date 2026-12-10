@@ -4,6 +4,7 @@ import { CoworkingFilteredListing } from "@/modules/coworking/components/coworki
 import { CoworkingLeadForm } from "@/modules/coworking/components/coworking-lead-form";
 import { Pagination } from "@/modules/city-pages/components/pagination";
 import type { LocationPageData } from "@/types";
+import { displayCityName } from "@/utils/format";
 
 type LocationListingExperienceProps = {
   data: LocationPageData;
@@ -25,7 +26,7 @@ export function LocationListingExperience({ data }: LocationListingExperiencePro
         inlineLead={
           <CoworkingLeadForm
             citySlug={data.citySlug}
-            cityName={data.city.name}
+            cityName={displayCityName(data.city.name)}
             areaName={data.locationName}
             placement="coworking_inline"
             layout="wide"

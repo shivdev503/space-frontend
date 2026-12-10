@@ -14,10 +14,12 @@ import {
 } from "@/modules/coworking/components/coworking-lead-sections";
 import { coworkingMarketStats, coworkingTopAreas } from "@/services/market-stats";
 import type { CityPageData } from "@/types";
+import { displayCityName, displayPlaceName } from "@/utils/format";
 
 /** Coworking city page, built to turn visitors (including paid ad clicks) into enquiries. */
 export async function CoworkingCityPage({ data }: { data: CityPageData }) {
-  const cityName = data.city.name;
+  // "Gurgaon", not the catalog's "Gurugram", everywhere on the page.
+  const cityName = displayCityName(data.city.name);
   const citySlug = data.city.slug;
   const [stats, topAreas] = await Promise.all([coworkingMarketStats(citySlug), coworkingTopAreas(citySlug)]);
   // Area chips for the lead forms: the areas with the most listings, else the city's popular localities.
@@ -66,7 +68,11 @@ export async function CoworkingCityPage({ data }: { data: CityPageData }) {
       </section>
       <CoworkingLeadSection citySlug={citySlug} cityName={cityName} areas={areas} />
       <div className="pt-14 sm:pt-20">
-        <CityPageFaqSection pageTitle={data.title} faqs={[...coworkingObjectionFaqs(cityName), ...data.faqs]} />
+        <CityPageFaqSection pageTitle={data.title} faqs={[...coworkingObjectionFaqs(cityName), ...data.faqs].map((f) => ({
+            ...f,
+            question: displayPlaceName(f.question),
+            answer: displayPlaceName(f.answer),
+          }))} />
       </div>
       <CityDirectorySection vertical={data.vertical} citySlug={citySlug} cityName={cityName} />
       <div className="h-20 lg:hidden" aria-hidden />

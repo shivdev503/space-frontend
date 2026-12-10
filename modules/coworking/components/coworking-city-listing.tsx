@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { CoworkingFilteredListing } from "@/modules/coworking/components/coworking-filtered-listing";
 import type { CityPageData } from "@/types";
+import { displayCityName } from "@/utils/format";
 
 export function CoworkingCityListing({
   data,
@@ -23,7 +24,7 @@ export function CoworkingCityListing({
     <CoworkingFilteredListing
       listBasePath={`/coworking/${data.city.slug}`}
       catalogCityId={data.catalogCityId ?? ""}
-      locationLabel={data.city.name}
+      locationLabel={displayCityName(data.city.name)}
       seedSpaces={data.spaces}
       initialListing={data.initialCoworkingListing}
       showPopularLocalities={showPopularLocalities}

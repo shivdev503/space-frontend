@@ -4,6 +4,7 @@ import { ArrowUpRight, Building2, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { loadCityDirectory } from "@/lib/city-directory";
 import type { SpaceVertical } from "@/types";
+import { displayPlaceName } from "@/utils/format";
 
 const NOUN: Record<SpaceVertical, { one: string; many: string; listings: string }> = {
   coworking: { one: "space", many: "spaces", listings: "coworking spaces" },
@@ -51,7 +52,7 @@ export async function CityDirectorySection({ vertical, citySlug, cityName }: Cit
                     <span className="min-w-0">
                       <span className="flex items-center gap-1.5 truncate text-sm font-medium text-ink">
                         <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden />
-                        <span className="truncate">{area.name}</span>
+                        <span className="truncate">{displayPlaceName(area.name)}</span>
                       </span>
                       <span className="mt-0.5 block text-xs text-muted">
                         {area.count} {area.count === 1 ? noun.one : noun.many}
@@ -88,7 +89,7 @@ export async function CityDirectorySection({ vertical, citySlug, cityName }: Cit
                         <span className="truncate">{b.name}</span>
                       </span>
                       <span className="mt-0.5 block text-xs text-muted">
-                        {b.count} centres{b.area ? ` · ${b.area}` : ""}
+                        {b.count} centres{b.area ? ` · ${displayPlaceName(b.area)}` : ""}
                       </span>
                     </span>
                     <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-slate-900" aria-hidden />
@@ -136,7 +137,7 @@ export async function CityDirectorySection({ vertical, citySlug, cityName }: Cit
                   <Link href={listing.href} prefetch={false} className="text-slate-700 hover:text-ink hover:underline">
                     {listing.name}
                   </Link>
-                  {listing.area ? <span className="text-muted">, {listing.area}</span> : null}
+                  {listing.area ? <span className="text-muted">, {displayPlaceName(listing.area)}</span> : null}
                 </li>
               ))}
             </ul>

@@ -17,7 +17,7 @@ import type { CoworkingModel } from "@/types/coworking-workspace.model";
 import { listingAltBase } from "@/lib/image-alt";
 import { CARD_PHOTO_MAX } from "@/lib/listing-photos";
 import { cn } from "@/utils/cn";
-import { formatCurrency } from "@/utils/format";
+import { displayPlaceName, formatCurrency } from "@/utils/format";
 import { spaceImageUrl, toSpaceImageCdnUrl } from "@/lib/space-image-url";
 import { CompareToggle } from "@/modules/compare/compare-toggle";
 import { ShortlistHeart } from "@/modules/shortlist/shortlist-heart";
@@ -117,9 +117,9 @@ export function CoworkingCard({
             {/* "Verified" (date in the tooltip) shares the location row (right side, like the rating above it), so every
                 card has the same rows and no gap opens under cards without it. */}
             <div className="flex items-center justify-between gap-2 text-[0.85rem] text-muted sm:text-[0.92rem]">
-              <div className="flex min-w-0 items-center gap-2" title={micro}>
+              <div className="flex min-w-0 items-center gap-2" title={displayPlaceName(micro)}>
                 <MapPin className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-                <p className="truncate">{micro}</p>
+                <p className="truncate">{displayPlaceName(micro)}</p>
               </div>
               {verifiedOn ? (
                 <p
