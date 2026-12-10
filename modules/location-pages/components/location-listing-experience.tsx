@@ -1,6 +1,7 @@
 "use client";
 
 import { CoworkingFilteredListing } from "@/modules/coworking/components/coworking-filtered-listing";
+import { CoworkingLeadForm } from "@/modules/coworking/components/coworking-lead-form";
 import { Pagination } from "@/modules/city-pages/components/pagination";
 import type { LocationPageData } from "@/types";
 
@@ -21,6 +22,18 @@ export function LocationListingExperience({ data }: LocationListingExperiencePro
         seedSpaces={data.spaces}
         initialListing={data.initialCoworkingListing}
         showPopularLocalities={false}
+        inlineLead={
+          <CoworkingLeadForm
+            citySlug={data.citySlug}
+            cityName={data.city.name}
+            areaName={data.locationName}
+            placement="coworking_inline"
+            layout="wide"
+            title="Not sure which one fits?"
+            subtitle={`Tell us your seats — we'll WhatsApp you a shortlist of 3–5 ${data.locationName} spaces with prices.`}
+            className="mx-auto max-w-3xl"
+          />
+        }
       />
     );
   }

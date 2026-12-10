@@ -3,47 +3,74 @@ import { cityTrail } from "@/lib/breadcrumb-trails";
 import { Container } from "@/components/ui/container";
 import { CityPageFaqSection } from "@/modules/city-pages/components/city-page-faq-section";
 import { CityDirectorySection } from "@/modules/city-pages/components/city-directory-section";
-import { CityPageHero } from "@/modules/city-pages/components/city-page-hero";
-import { CityPageLeadCtaBand } from "@/modules/city-pages/components/city-page-lead-cta-band";
 import { PopularLocalitiesRail } from "@/modules/city-pages/components/popular-localities-rail";
 import { CoworkingCallButton } from "@/modules/coworking/components/coworking-call-button";
 import { CoworkingCityListing } from "@/modules/coworking/components/coworking-city-listing";
+import {
+  CoworkingCityHero,
+  CoworkingInlineLead,
+  CoworkingLeadSection,
+  coworkingObjectionFaqs,
+} from "@/modules/coworking/components/coworking-lead-sections";
+import { coworkingMarketStats, coworkingTopAreas } from "@/services/market-stats";
 import type { CityPageData } from "@/types";
 
-export function CoworkingCityPage({ data }: { data: CityPageData }) {
+/** Coworking city page, built to turn visitors (including paid ad clicks) into enquiries. */
+export async function CoworkingCityPage({ data }: { data: CityPageData }) {
+  const cityName = data.city.name;
+  const citySlug = data.city.slug;
+  const [stats, topAreas] = await Promise.all([coworkingMarketStats(citySlug), coworkingTopAreas(citySlug)]);
+  // Area chips for the lead forms: the areas with the most listings, else the city's popular localities.
+  const areas = topAreas.length
+    ? topAreas
+    : [...data.popularLocations]
+        .sort((a, b) => (b.spaceCount ?? 0) - (a.spaceCount ?? 0))
+        .map((loc) => loc.name)
+        .slice(0, 5);
+  const count = data.initialCoworkingListing?.totalRecords || stats?.count || null;
+
   return (
     <>
       <ListingItemListJsonLd
         name={data.title}
         items={(data.initialCoworkingListing?.rows ?? []).map((w) => ({ name: w.name, href: `/coworking/${w.slug.trim()}` }))}
       />
-      <CityPageHero title={data.title} breadcrumbs={cityTrail(data.vertical, data.city.name)}>
+      <CoworkingCityHero
+        title={data.title}
+        breadcrumbs={cityTrail(data.vertical, cityName)}
+        citySlug={citySlug}
+        cityName={cityName}
+        areas={areas}
+        count={count}
+        minPrice={stats?.minPrice ?? null}
+      >
         {data.catalogCityId ? (
           <PopularLocalitiesRail
             catalogCityId={data.catalogCityId}
-            citySlug={data.city.slug}
+            citySlug={citySlug}
             fallbackLocations={data.popularLocations.map((loc) => ({
               name: loc.name,
               slug: loc.slug,
             }))}
           />
         ) : null}
-      </CityPageHero>
+      </CoworkingCityHero>
       <section className="pb-14 pt-0 sm:pb-20">
         <Container>
-          <CoworkingCityListing data={data} showPopularLocalities={false} />
+          <CoworkingCityListing
+            data={data}
+            showPopularLocalities={false}
+            inlineLead={<CoworkingInlineLead citySlug={citySlug} cityName={cityName} areas={areas} />}
+          />
         </Container>
       </section>
-      <CityDirectorySection vertical={data.vertical} citySlug={data.city.slug} cityName={data.city.name} />
-      <CityPageLeadCtaBand
-        title={data.leadCta.title}
-        description={data.leadCta.description}
-        ctaLabel={data.leadCta.ctaLabel}
-        citySlug={data.city.slug}
-        vertical={data.vertical}
-      />
-      <CityPageFaqSection pageTitle={data.title} faqs={data.faqs} />
-      <CoworkingCallButton citySlug={data.city.slug} />
+      <CoworkingLeadSection citySlug={citySlug} cityName={cityName} areas={areas} />
+      <div className="pt-14 sm:pt-20">
+        <CityPageFaqSection pageTitle={data.title} faqs={[...coworkingObjectionFaqs(cityName), ...data.faqs]} />
+      </div>
+      <CityDirectorySection vertical={data.vertical} citySlug={citySlug} cityName={cityName} />
+      <div className="h-20 lg:hidden" aria-hidden />
+      <CoworkingCallButton citySlug={citySlug} cityName={cityName} />
     </>
   );
 }

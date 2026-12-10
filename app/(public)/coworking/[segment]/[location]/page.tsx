@@ -10,6 +10,7 @@ import { seoPageTitleOrFallback } from "@/lib/seo-page-title";
 import { coworkingLocalitySeo } from "@/lib/seo-templates";
 import { VerticalLocationPage } from "@/modules/location-pages/vertical-location-page";
 import { CoworkingCallButton } from "@/modules/coworking/components/coworking-call-button";
+import { CoworkingLeadSection } from "@/modules/coworking/components/coworking-lead-sections";
 import { getVerticalLocationPageContent, loadInitialCoworkingListing } from "@/services/coworking-api";
 import { coworkingMarketStats } from "@/services/market-stats";
 import { coworkingAreaInsights } from "@/services/area-insights";
@@ -80,7 +81,14 @@ export default async function CoworkingLocationPage({
         }}
         insights={insights}
       />
-      <CoworkingCallButton citySlug={data.citySlug} areaSlug={data.locationSlug} />
+      <CoworkingLeadSection citySlug={data.citySlug} cityName={data.city.name} areas={[]} areaName={data.locationName} />
+      <div className="h-20 lg:hidden" aria-hidden />
+      <CoworkingCallButton
+        citySlug={data.citySlug}
+        cityName={data.city.name}
+        areaSlug={data.locationSlug}
+        areaName={data.locationName}
+      />
     </>
   );
 }

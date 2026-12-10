@@ -5,6 +5,8 @@ import { BadgeCheck, MapPin, Star } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
 import { ContactFormModal } from "@/components/contact/contact-form-modal";
+import { COWORKING_PHONE_DISPLAY, coworkingWhatsAppHref } from "@/lib/coworking-contact";
+import { pushDataLayer } from "@/lib/gtm";
 import { verifiedExplanation, verifiedOnDate } from "@/lib/verified";
 import { ListingPhotoCarousel } from "@/components/ui/listing-photo-carousel";
 import {
@@ -167,6 +169,12 @@ export function CoworkingCard({
         interestedInDefault={`${workspace.name} — quote`}
         mxSpaceType="Web Coworking"
         microlocation={micro}
+        whatsapp={{
+          href: coworkingWhatsAppHref(undefined, undefined, workspace.name),
+          label: COWORKING_PHONE_DISPLAY,
+          onClick: () =>
+            pushDataLayer({ event: "whatsapp_click", placement: "coworking_quote_modal", city: workspaceCitySlugish(workspace) }),
+        }}
       />
     </>
   );

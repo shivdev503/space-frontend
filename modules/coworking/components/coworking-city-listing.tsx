@@ -1,14 +1,18 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import { CoworkingFilteredListing } from "@/modules/coworking/components/coworking-filtered-listing";
 import type { CityPageData } from "@/types";
 
 export function CoworkingCityListing({
   data,
   showPopularLocalities = true,
+  inlineLead,
 }: {
   data: CityPageData;
   showPopularLocalities?: boolean;
+  inlineLead?: ReactNode;
 }) {
   const localityFallback = data.popularLocations.map((loc) => ({
     name: loc.name,
@@ -23,6 +27,7 @@ export function CoworkingCityListing({
       seedSpaces={data.spaces}
       initialListing={data.initialCoworkingListing}
       showPopularLocalities={showPopularLocalities}
+      inlineLead={inlineLead}
       popularLocalities={
         data.catalogCityId
           ? {

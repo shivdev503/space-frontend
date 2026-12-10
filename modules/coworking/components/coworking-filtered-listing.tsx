@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 
 import {
   applyCoworkingListFiltersClient,
@@ -41,6 +41,8 @@ type CoworkingFilteredListingProps = {
     citySlug: string;
     fallbackLocations: { name: string; slug: string }[];
   };
+  /** Full-width lead block shown after the 8th card (or after the last card on shorter pages). */
+  inlineLead?: ReactNode;
 };
 
 function pageFromUrl(sp: URLSearchParams): number {
@@ -67,6 +69,7 @@ export function CoworkingFilteredListing({
   initialListing,
   showPopularLocalities = false,
   popularLocalities,
+  inlineLead,
 }: CoworkingFilteredListingProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -313,6 +316,7 @@ export function CoworkingFilteredListing({
             coworkingWorkspaces={displayedRows}
             ctaLabel="View Details"
             variant="airbnb"
+            insert={inlineLead ? { after: 8, node: inlineLead } : undefined}
           />
           {/* Real links for crawlers; visitors stay on the page and the rows load in place. */}
           <PageNumbers

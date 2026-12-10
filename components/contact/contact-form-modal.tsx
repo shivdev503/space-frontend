@@ -41,6 +41,8 @@ export type ContactFormModalProps = {
   spaceListingKey?: "work_space" | "office_space" | "living_space" | "managed_office";
   /** Optional microlocation / neighbourhood string for `location[]`. */
   microlocation?: string;
+  /** When set, a WhatsApp line is shown under the form and on the thank-you screen. */
+  whatsapp?: { href: string; label: string; onClick?: () => void };
 };
 
 function isValidEmail(v: string): boolean {
@@ -116,6 +118,7 @@ export function ContactFormModal({
   mxSpaceType = "Web Coworking",
   spaceListingKey = "work_space",
   microlocation = "",
+  whatsapp,
 }: ContactFormModalProps) {
   const [isPending, setIsPending] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -136,8 +139,8 @@ export function ContactFormModal({
     if (!name.trim()) e.name = "Please enter your name.";
     if (!phoneDigits) e.phone = "Phone number is required.";
     else if (phoneDigits.length < 10) e.phone = "Enter a valid 10-digit number.";
-    if (!email.trim()) e.email = "Email is required.";
-    else if (!isValidEmail(email)) e.email = "Enter a valid email address.";
+    // Email is optional; check it only when given.
+    if (email.trim() && !isValidEmail(email)) e.email = "Enter a valid email address.";
     return e;
   }, [email, name, phoneDigits]);
 
@@ -146,6 +149,9 @@ export function ContactFormModal({
 
   useEffect(() => {
     if (!open) return;
+    // A fresh form each time it opens (the thank-you screen stays until then).
+    setStatus("idle");
+    setEnquiryError(null);
     const t = window.setTimeout(() => phoneRef.current?.focus(), 50);
     return () => window.clearTimeout(t);
   }, [open]);
@@ -176,7 +182,8 @@ export function ContactFormModal({
         typeof window !== "undefined" ? window.location.href : "https://www.spacewallah.com";
       const body = buildUserEnquiryBody({
         name: name.trim(),
-        email: email.trim(),
+        // The API needs an email; fall back to a placeholder when the visitor leaves it blank.
+        email: email.trim() || `lead-${phoneDigits.slice(-10)}@clients.spacewallah.com`,
         phone: `+91${phoneDigits}`,
         interestedIn: interestedInDefault,
         city: leadTarget.city,
@@ -194,7 +201,6 @@ export function ContactFormModal({
       setEmail("");
       setTouched({ name: false, phone: false, email: false });
       setStatus("success");
-      onOpenChange(false);
     } catch (e) {
       setStatus("error");
       if (e instanceof UserEnquiryError) {
@@ -247,6 +253,35 @@ export function ContactFormModal({
               </button>
             </div>
 
+            {status === "success" ? (
+              <div className="px-5 py-8 text-center">
+                <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-2xl font-bold text-white">
+                  ✓
+                </div>
+                <p className="mt-3 text-lg font-semibold text-ink">Thanks — we&apos;ve got your request</p>
+                <p className="mx-auto mt-1.5 max-w-xs text-sm leading-6 text-muted">
+                  Our advisor will contact you shortly with prices and availability.
+                </p>
+                {whatsapp ? (
+                  <a
+                    href={whatsapp.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={whatsapp.onClick}
+                    className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1ebe5b]"
+                  >
+                    💬 Chat now on WhatsApp
+                  </a>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => onOpenChange(false)}
+                  className="mt-3 block w-full text-sm font-medium text-muted hover:text-ink"
+                >
+                  Close
+                </button>
+              </div>
+            ) : (
             <form onSubmit={handleSubmit} className="px-5 py-5">
               <div className="flex flex-wrap items-center gap-2">
                 <div className="inline-flex items-center gap-2 rounded-full bg-[rgba(76,175,80,0.14)] px-3 py-1 text-xs font-semibold text-[#2E7D32]">
@@ -311,7 +346,7 @@ export function ContactFormModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     onBlur={() => setTouched((t) => ({ ...t, email: true }))}
-                    placeholder="name@company.com"
+                    placeholder="Email (optional)"
                     className="h-12 w-full bg-transparent text-sm font-medium text-ink placeholder:text-slate-400 outline-none"
                     autoComplete="email"
                   />
@@ -339,6 +374,21 @@ export function ContactFormModal({
                 </div>
               ) : null}
             </form>
+            )}
+            {whatsapp ? (
+              <div className="rounded-b-[1.75rem] border-t border-slate-100 bg-[#FCFBF8] px-5 py-3.5 text-center text-[13px]">
+                <a
+                  href={whatsapp.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={whatsapp.onClick}
+                  className="inline-flex items-center gap-1 font-semibold text-emerald-600 hover:underline"
+                >
+                  💬 WhatsApp: {whatsapp.label}
+                </a>
+                <p className="mt-1 text-xs text-muted">Free. Always.</p>
+              </div>
+            ) : null}
           </motion.div>
         </motion.div>
       ) : null}

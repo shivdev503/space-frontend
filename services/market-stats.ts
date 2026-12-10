@@ -69,6 +69,25 @@ async function fetchColivingStats(cityDisplayName: string, localityName?: string
 /** Coworking count / starting price for a city, or one of its localities. */
 export const coworkingMarketStats = cache(fetchCoworkingStats);
 
+/** The city's areas (micro-locations) with the most coworking spaces, busiest first. */
+export const coworkingTopAreas = cache(async (citySlug: string, limit = 5): Promise<string[]> => {
+  try {
+    const city = canonicalCoworkingCitySlug(normalizeSegment(citySlug));
+    const counts = new Map<string, number>();
+    for (const ws of await loadCoworkingCards()) {
+      if (canonicalCoworkingCitySlug(deriveAppCitySlugFromWorkspace(ws)) !== city) continue;
+      const name = ws.location?.micro_location?.name?.trim();
+      if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+    return [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, limit)
+      .map(([name]) => name);
+  } catch {
+    return [];
+  }
+});
+
 /** PG & coliving count / cheapest rent for a city (display name), or one of its localities. */
 export const colivingMarketStats = cache(fetchColivingStats);
 

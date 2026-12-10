@@ -1,3 +1,5 @@
+import { Fragment, type ReactNode } from "react";
+
 import { CoworkingCard } from "@/modules/coworking/components/coworking-card";
 import { VirtualOfficeCityListingCard } from "@/modules/virtual-office/components/virtual-office-city-listing-card";
 import type { CoworkingModel } from "@/types/coworking-workspace.model";
@@ -13,6 +15,8 @@ type SpaceGridProps = {
   virtualOfficeWorkspaces?: CoworkingModel.WorkSpace[] | null;
   ctaLabel?: string;
   variant?: "default" | "airbnb";
+  /** Full-width block placed after this many coworking cards (e.g. a lead form). */
+  insert?: { after: number; node: ReactNode };
 };
 
 export function SpaceGrid({
@@ -21,6 +25,7 @@ export function SpaceGrid({
   virtualOfficeWorkspaces,
   ctaLabel: _ctaLabel,
   variant = "default",
+  insert,
 }: SpaceGridProps) {
   const useVirtualOffice = Boolean(virtualOfficeWorkspaces?.length);
   const useCoworkingWorkspaces = Boolean(coworkingWorkspaces?.length) && !useVirtualOffice;
@@ -45,8 +50,13 @@ export function SpaceGrid({
     >
       {useCoworkingWorkspaces
         ? coworkingWorkspaces!.map((ws, index) => (
-            // The first card's photo is the page's largest paint (LCP): load it at once, not lazily.
-            <CoworkingCard key={ws.id || ws._id} workspace={ws} priority={index === 0} />
+            <Fragment key={ws.id || ws._id}>
+              {/* The first card's photo is the page's largest paint (LCP): load it at once, not lazily. */}
+              <CoworkingCard workspace={ws} priority={index === 0} />
+              {insert && index + 1 === Math.min(insert.after, coworkingWorkspaces!.length) ? (
+                <div className="col-span-full">{insert.node}</div>
+              ) : null}
+            </Fragment>
           ))
         : spaces.map((space) => <VerticalSpaceCard key={space.id} space={space} />)}
     </div>
